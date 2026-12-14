@@ -816,7 +816,7 @@ $("qtext").textContent=item.q;
     if(item.answered){
       b.disabled=true;
       if(i===item.answer) b.classList.add("correct");
-      if(i===item.selected && !item.wasCorrect) b.classList.add("wrong");
+      if(i===item.selected && !item.guessed && !item.wasCorrect) b.classList.add("wrong");
     }else{
       b.addEventListener("click",()=>answer(i,b));
     }
@@ -837,16 +837,35 @@ $("qtext").textContent=item.q;
 
     $("feedback").className=`feedback ${item.wasCorrect ? "good" : "bad"}`;
     $("feedback").innerHTML=
-      `<strong>${item.wasCorrect ? "Correct." : "Incorrect."}</strong>` +
+      `<strong>${item.guessed ? "Guessed — counted as missed." : item.wasCorrect ? "Correct." : "Incorrect."}</strong>` +
       (item.wasCorrect ? "" : `<br>Correct answer: ${correctAnswer}`) +
       `<br><strong>Source:</strong> ${escapeHtml(sourceLabel(item))}<div class="actions">${sourceButton(item)}</div>` +
-      masteryMsg + instructorNote(item);
+      masteryMsg + instructorNote(item) + guessControl(item);
   }else{
     $("feedback").className="feedback hide";
     $("feedback").textContent="";
   }
 }
 
+function guessControl(item){
+  return item.wasCorrect ? '<div><button type="button" id="markGuess" style="min-height:44px;margin-top:10px">I guessed — count as missed</button></div>' : '';
+}
+$("feedback").addEventListener("click",event=>{
+  if(event.target.id!=="markGuess")return;
+  const item=active[index];
+  if(!item?.answered || !item.wasCorrect)return;
+  const s=statFor(item.id);
+  item.guessed=true;
+  item.wasCorrect=false;
+  correct=Math.max(0,correct-1);
+  s.correct=Math.max(0,s.correct-1);
+  s.wrong++;
+  Object.assign(s,{everWrong:true,lastResult:"wrong",streak:0,inBank:true,mastered:false,manualRemoved:false});
+  if(!missedThisQuiz.some(q=>q.id===item.id))missedThisQuiz.push(item);
+  saveProgress();
+  updateLifetimeUI();
+  render();
+});
 function answer(choiceIndex,button){
   const item=active[index];
   if(item.answered) return;
@@ -922,7 +941,7 @@ function answer(choiceIndex,button){
     `<strong>${ok ? "Correct." : "Incorrect."}</strong>` +
     (ok ? "" : `<br>Correct answer: ${correctAnswer}`) +
     `<br><strong>Source:</strong> ${escapeHtml(sourceLabel(item))}<div class="actions">${sourceButton(item)}</div>` +
-    masteryMsg + instructorNote(item);
+    masteryMsg + instructorNote(item) + guessControl(item);
 
   $("scoreline").textContent=`Score: ${correct} / ${answered}`;
   $("next").disabled=false;
