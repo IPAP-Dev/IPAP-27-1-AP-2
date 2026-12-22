@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IPAP · Biochemistry Block 3</title>
+<title>IPAP · AP 2 Block 1</title>
 <style>
 :root {
   color-scheme: light dark;
@@ -36,7 +36,7 @@ button:disabled { opacity:.55; cursor:not-allowed; }
 .qtext { white-space:pre-line; font-size:21px; line-height:1.35; font-weight:700; margin:12px 0 16px; }
 .answers { display:grid; gap:10px; }
 .answer { text-align:left; background:transparent; color:var(--text); border:1px solid var(--border); font-weight:500; }
-.answer:hover { border-color:var(--accent); }
+.answer:enabled:hover { border-color:var(--muted); }
 .answer.correct { border-color:var(--good); }
 .answer.wrong { border-color:var(--bad); }
 .feedback { margin-top:14px; padding:12px; border-radius:10px; border:1px solid var(--border); line-height:1.45; }
@@ -49,6 +49,9 @@ button:disabled { opacity:.55; cursor:not-allowed; }
 .actions button { width:auto; min-width:135px; }
 .statgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px; }
 .stat { border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; }
+.overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.overview .stat { background:var(--bg); }
+.overviewScope { margin:6px 0 0; text-align:center; }
 .stat b { display:block; font-size:24px; }
 .missed { margin-top:14px; }
 .missed article, .bank-item { border-top:1px solid var(--border); padding:12px 0; }
@@ -81,6 +84,10 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
 .compare p{margin:6px 0 10px;flex:1}
 .compare .ref{font-size:15px;font-weight:600;border:1px solid var(--border);border-radius:9px;background:var(--bg);text-align:center;padding:10px 8px}
 .compare strong{font-size:17px}
+.compare mark { color:inherit; background:#fff4c2; }
+@media (prefers-color-scheme: dark) {
+  .compare mark { background:#514622; }
+}
 
 .compare article{min-width:0;overflow-wrap:anywhere}
 .compare .ref{margin-top:auto}
@@ -102,21 +109,37 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
 <section class="panel" id="setup">
   <div class="small" style="font-weight:bold;letter-spacing:1.4px;margin-bottom:8px">IPAP Adaptive Test Program</div>
   <h1>AP 2 Block 1</h1>
-  <p class="notice" id="answerKeyRevision"><strong>423 lecture questions</strong> across 11 sections. Select <strong>Instructor Review</strong> separately for 219 review questions.</p>
-
-  <div class="notice small">
-    <strong>Adaptive mastery:</strong> a missed question enters the Incorrect Bank. You can manually remove it at any time, or let it stay there until you answer it correctly
-    <strong>3 times in a row</strong>. Adaptive quizzes deliberately pull bank questions more often until they are mastered.<br><br>
-    <strong>Coverage rule:</strong> questions you answer correctly and that are not in the active Incorrect Bank will not recycle until every question in your selected test pool has been shown once. The only exception is an active Incorrect Bank question, which may repeat sooner so you can reach the 3-correct mastery streak.
+  <div class="statgrid overview">
+    <div class="stat"><b id="overallAccuracy">—</b><span class="small">Overall accuracy</span></div>
+    <div class="stat"><b id="overallMastered">0</b><span class="small">Mastered from bank</span></div>
   </div>
-
-  <p id="statsScope" class="small"></p>
-  <div class="statgrid">
-    <div class="stat"><b id="bankCount">0</b><span class="small">Incorrect bank</span></div>
-    <div class="stat"><b id="masteredCount">0</b><span class="small">Mastered from bank</span></div>
-    <div class="stat"><b id="attemptCount">0</b><span class="small">Total attempts</span></div>
-    <div class="stat"><b id="accuracy">—</b><span class="small">Lifetime accuracy</span></div>
-  </div>
+  <p class="small overviewScope">All attempts across lectures and Instructor Review</p>
+  <details>
+    <summary>Section statistics</summary>
+    <p id="statsScope" class="small"></p>
+    <div class="statgrid">
+      <div class="stat"><b id="bankCount">0</b><span class="small">Incorrect bank</span></div>
+      <div class="stat"><b id="masteredCount">0</b><span class="small">Mastered from bank</span></div>
+      <div class="stat"><b id="attemptCount">0</b><span class="small">Total attempts</span></div>
+      <div class="stat"><b id="accuracy">—</b><span class="small">Lifetime accuracy</span></div>
+    </div>
+  </details>
+  <details>
+    <summary>How the quiz works</summary>
+    <ol style="padding-left:1.4em;line-height:1.5">
+      <li><strong>Choose a section.</strong> All Sections includes 423 lecture questions. Instructor Review has 219 separate questions.</li>
+      <li><strong>Choose a source.</strong> All Questions includes AI-generated questions, instructor questions, and your own within the selected section.</li>
+      <li style="margin-top:8px"><strong>Tap Start quiz</strong> for 25 questions by default. Adaptive mode mixes new questions with past misses.</li>
+      <li style="margin-top:8px"><strong>Check the slide</strong> after answering. Guessed correctly? Tap <strong>I guessed</strong> to practice it again.</li>
+    </ol>
+    <p><strong>Incorrect Bank</strong> stores misses. Answer correctly 3 times in a row to master a question, or remove it manually.</p>
+    <p><strong>Pause and save</strong> lets you resume later in the same browser.</p>
+    <p><strong>Switching devices?</strong> The same link works on your Mac, iPad, or iPhone. Your progress and lifetime accuracy don’t sync automatically.</p>
+    <ol style="padding-left:1.4em;line-height:1.5">
+      <li>Before switching, tap <strong>Save Progress</strong>. Save the file to iCloud Drive or send it to your other device.</li>
+      <li>On the other device, open the same link, tap <strong>Load Progress</strong>, and select that file.</li>
+    </ol>
+  </details>
 
   <div class="grid" style="margin-top:16px">
     <label>Section
@@ -144,13 +167,18 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
         <option value="Incorrect">Incorrect Bank only</option>
       </select>
     </label>
-    <label>Question source
-      <select id="source"><option value="Random" selected>All questions</option><option value="Slides">Slide questions</option><option value="Custom">My added questions</option></select>
+    <label>Question Source
+      <select id="source"><option value="Random" selected>All Questions</option><option value="Slides">AI-Generated Questions</option><option value="Custom">My Questions</option></select>
     </label>
   </div>
 
   <p id="coverageStatus" class="small storage"></p>
+  <div id="resumeSessionPanel" class="notice small hide">
+    <strong id="resumeSummary"></strong>
+    <button id="discardSession" type="button" class="secondary">Discard saved quiz</button>
+  </div>
   <div class="actions">
+    <button id="resumeSession" type="button" class="hide">Resume saved quiz</button>
     <button id="start">Start quiz</button>
     <button id="studyBank" class="secondary">Study Incorrect Bank</button><button id="addOwnQuestion" type="button" class="secondary">Add Your Own Question</button>
   </div>
@@ -197,9 +225,6 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
   <p id="storageStatus" class="small storage"></p>
   <button type="button" class="secondary" hidden id="legacyRestore">Restore older shared progress into AP2</button>
   <p id="backupStatus" class="small" role="status"></p>
-  <div id="resumeSessionPanel" class="notice small hide"><strong>Saved quiz available.</strong>
-    <div class="actions"><button id="resumeSession" type="button">Resume saved quiz</button><button id="discardSession" type="button" class="secondary">Discard saved quiz</button></div>
-  </div>
 </section>
 <dialog id="confirmDialog"><p id="confirmMessage"></p><div class="actions"><button id="confirmYes" type="button" class="danger">Confirm</button><button id="confirmNo" type="button" class="secondary">Cancel</button></div></dialog>
 <dialog id="editDialog" style="width:min(650px,90vw);max-height:85vh;overflow:auto">
@@ -232,6 +257,7 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
     
     <button id="editCurrent" type="button" class="secondary">Edit question</button>
     <button id="removeBadQuestion" type="button" class="danger">Remove bad question</button>
+    <button id="pause" type="button" class="secondary">Pause and save</button>
     <button id="quit" class="secondary">End quiz</button>
   </div>
   <p class="small" style="margin-top:8px">
@@ -240,9 +266,10 @@ select{max-width:100%;min-width:0}table{border-collapse:collapse;width:100%}th,t
 </section>
 
 <section class="panel hide" id="results">
-  <h2>Quiz complete</h2>
+  <h2 id="resultTitle">Quiz complete</h2>
+  <p id="completion"></p>
   <div class="statgrid">
-    <div class="stat"><b id="pct">0%</b><span class="small">Quiz score</span></div>
+    <div class="stat"><b id="pct">0%</b><span class="small">Accuracy</span></div>
     <div class="stat"><b id="correctCount">0</b><span class="small">Correct</span></div>
     <div class="stat"><b id="missedCount">0</b><span class="small">Missed</span></div>
     <div class="stat"><b id="bankAfter">0</b><span class="small">Incorrect bank</span></div>
@@ -379,13 +406,18 @@ function formatSavedTime(iso){
 }
 
 function updateStorageStatus(){
-  $("storageStatus").textContent = (storageAvailable ? "Auto-save is on for this browser. " : "Auto-save is unavailable in this browser. ") + "Before switching chats or devices, choose Save Progress and keep the downloaded JSON file. Open this program in the new chat, then choose Load Progress and select that file. Your history, custom questions, question edits, settings, and unfinished quiz are included.";
+  $("storageStatus").textContent = (storageAvailable ? "Auto-save is on for this browser. " : "Auto-save is unavailable in this browser. ") + "Switching devices? Use Save Progress here, then open the same link on your other device and use Load Progress to select the saved file. Loading replaces the progress in that browser.";
 }
 
 function showResumeSessionPanel(){
   const panel=$("resumeSessionPanel");
   if(!panel) return;
   panel.classList.toggle("hide", !savedSession);
+  $("resumeSession").classList.toggle("hide", !savedSession);
+  if(savedSession){
+    const {active, index, answered}=savedSession;
+    $("resumeSummary").textContent=`Saved quiz · Question ${Number(index)+1} of ${active.length} · ${answered} answered`;
+  }
 }
 
 function restoreSavedSession(){
@@ -493,12 +525,19 @@ function hasStudyPicture(q){
   return Boolean(PICTURE_QUESTIONS[q.imageKey]);
 }
 
+function questionSource(q){
+  if(q.quiz==="Custom") return "Custom";
+  return INSTRUCTOR_SOURCE[q.id] ? "Instructor" : q.quiz;
+}
+function questionSourceLabel(q){
+  return {Slides:"AI-Generated Questions",Custom:"My Questions",Instructor:"Instructor Questions"}[questionSource(q)] || "Other";
+}
 function flattenPool(day,order,source,format="Both"){
   return ALL.filter(q=>
     !statFor(q.id).excluded &&
     isInSection(q,day) &&
     (order==="Mixed" || q.order===order) &&
-    (source==="Random" || q.quiz===source) &&
+    (source==="Random" || questionSource(q)===source) &&
     (format==="Both" || hasStudyPicture(q)===(format==="CoverAndReveal"))
   );
 }
@@ -533,7 +572,6 @@ function markCoverageSeen(item){
   if(!base.some(q=>q.id===item.id)) return;
   const c=normalizeCoverage(lastSettings,base,false);
   c.seen[item.id]=true;
-  saveProgress();
   updateCoverageStatus();
 }
 function updateCoverageStatus(){
@@ -710,18 +748,33 @@ function renderReviewRecommendations(){
   }).join("");
 }
 
+function studyStats(section){
+  let attempts=0, correct=0, mastered=0, bank=0;
+  for(const q of ALL){
+    if(section && !isInSection(q,section)) continue;
+    const stats=progress[q.id];
+    if(!stats) continue;
+    attempts+=stats.attempts || 0;
+    correct+=stats.correct || 0;
+    if(stats.mastered) mastered++;
+    if(stats.inBank) bank++;
+  }
+  const accuracy=attempts ? Math.round(correct/attempts*100)+"%" : "—";
+  return {accuracy,mastered,attempts,bank};
+}
+
 function updateLifetimeUI(){
+  const overall=studyStats();
+  $("overallAccuracy").textContent=overall.accuracy;
+  $("overallMastered").textContent=overall.mastered;
+
   const day=$("day").value;
-  $("statsScope").textContent=`Historical statistics — ${day === "All" ? "All sections" : day}`;
-  const vals=ALL.filter(q=>isInSection(q,day)).map(q=>statFor(q.id));
-  const bank=vals.filter(s=>s.inBank).length;
-  const mastered=vals.filter(s=>s.mastered).length;
-  const attempts=vals.reduce((n,s)=>n+(s.attempts||0),0);
-  const corr=vals.reduce((n,s)=>n+(s.correct||0),0);
-  $("bankCount").textContent=bank;
-  $("masteredCount").textContent=mastered;
-  $("attemptCount").textContent=attempts;
-  $("accuracy").textContent=attempts ? Math.round(corr/attempts*100)+"%" : "—";
+  const section=studyStats(day);
+  $("statsScope").textContent=day==="All" ? "All lecture sections" : day==="Block 3 Review" ? "Instructor Review" : day;
+  $("bankCount").textContent=section.bank;
+  $("masteredCount").textContent=section.mastered;
+  $("attemptCount").textContent=section.attempts;
+  $("accuracy").textContent=section.accuracy;
   renderBankList();
   renderRemovedList();
   renderReviewRecommendations();
@@ -778,7 +831,8 @@ function renderRemovedList(){
 }
 
 
-function startQuiz(custom=null, forcedMode=null){
+async function startQuiz(custom=null, forcedMode=null){
+  if(savedSession && !await askConfirmation("Starting a new quiz will replace your saved quiz. Keep your study history and replace the quiz?")) return;
   let settings;
   if(custom){
     settings=lastSettings || {day:"All",order:"Mixed",source:"Random",size:custom.length,mode:"Adaptive"};
@@ -817,8 +871,8 @@ function render(){
   const item=active[index];
   if(!item){ finish(); return; }
 
-  markCoverageSeen(item);
   locked=item.answered;
+  markCoverageSeen(item);
 
   $("counter").textContent=`Question ${index+1} of ${active.length}`;
   $("scoreline").textContent=`Score: ${correct} / ${answered}`;
@@ -830,7 +884,7 @@ function render(){
   const cForCoverage=lastSettings ? normalizeCoverage(lastSettings,baseForCoverage,false) : {cycle:1,seen:{}};
   const seenForCoverage=baseForCoverage.filter(q=>cForCoverage.seen[q.id]).length;
   const coverageText=baseForCoverage.length ? ` • Coverage ${seenForCoverage}/${baseForCoverage.length}` : "";
-  $("meta").textContent=`${item.day} • ${item.order==="Instructor"?"Instructor self-assessment":item.order+" order"} • ${item.quiz}${bankText}${coverageText} • ${sourceLabel(item)}`;
+  $("meta").textContent=`${item.day} • ${item.order==="Instructor"?"Instructor self-assessment":item.order+" order"} • ${questionSourceLabel(item)}${bankText}${coverageText} • ${sourceLabel(item)}`;
 $("qtext").textContent=item.q;
   $("questionMedia").innerHTML=questionMedia(item);
 
@@ -844,7 +898,8 @@ $("qtext").textContent=item.q;
   if(item.o.length===1 && !item.answered){
     const form=document.createElement("form");
     const label=document.createElement("label");label.textContent="Your answer";
-    const input=document.createElement("input");input.type="text";input.required=true;input.autocomplete="off";label.appendChild(input);
+    const input=document.createElement("input");input.type="text";input.required=true;input.autocomplete="off";input.value=item.draft || "";
+    label.appendChild(input);
     const submit=document.createElement("button");submit.type="submit";submit.textContent="Check answer";
     form.appendChild(label);form.appendChild(submit);holder.appendChild(form);
     form.onsubmit=e=>{e.preventDefault();if(!input.value.trim())return;item.typedAnswer=input.value.trim();answer(item.typedAnswer.toLowerCase()===item.o[0].trim().toLowerCase()?item.answer:-1,submit);};
@@ -973,7 +1028,11 @@ function feedbackPanel(item){
   function card(correct, label, detail, slides, noteReference){
     const color=correct?"good":"bad";
     const heading=correct?"Correct answer":"Your answer";
-    const description=detail?`<p>${escapeHtml(detail)}</p>`:"";
+    let description="";
+    if(detail){
+      const text=escapeHtml(detail);
+      description=correct ? `<p><mark>${text}</mark></p>` : `<p>${text}</p>`;
+    }
     const references=[...new Set(slides.map(slide=>slideReference(slide,`${heading} · ${label}`)))];
     if(noteReference && !slides.some(({deck,number})=>noteReference.toLowerCase()===`${deck} · Slide ${number}`.toLowerCase())){
       references.unshift(`<div class="ref">${escapeHtml(noteReference)}</div>`);
@@ -1164,12 +1223,31 @@ function removeCurrentBadQuestion(){
   saveProgress();
 }
 
+function pauseQuiz(){
+  if(!quizInProgress) return;
+  const input=$("answers").querySelector("input");
+  if(input) active[index].draft=input.value;
+  saveProgress();
+  if(!storageAvailable){
+    alert("Unable to save in this browser. Use Save Progress to download your quiz before leaving.");
+    return;
+  }
+  savedSession=captureSession();
+  quizInProgress=false;
+  $("quiz").classList.add("hide");
+  $("setup").classList.remove("hide");
+  showResumeSessionPanel();
+  $("resumeSession").focus();
+}
+
 function finish(){
   quizInProgress=false;
   savedSession=null;
   $("quiz").classList.add("hide"); $("results").classList.remove("hide");
-  const pct=active.length ? Math.round((correct/active.length)*100) : 0;
-  $("pct").textContent=pct+"%";
+  const total=active.length;
+  $("resultTitle").textContent=total && answered===total ? "Quiz complete" : "Quiz ended";
+  $("completion").textContent=`Completion: ${answered} of ${total} answered · ${total-answered} unanswered`;
+  $("pct").textContent=answered ? Math.round(correct/answered*100)+"%" : "—";
   $("correctCount").textContent=correct;
   $("missedCount").textContent=missedThisQuiz.length;
   $("bankAfter").textContent=Object.values(progress).filter(s=>s.inBank).length;
@@ -1192,14 +1270,7 @@ function finish(){
 }
 
 function startBank(){
-  const settings={
-    day:$("day").value, order:$("order").value, source:$("source").value, format:$("format").value,
-    size:Number($("size").value), mode:"Incorrect"
-  };
-  lastSettings=settings;
-  const pool=buildQuiz(settings);
-  if(!pool.length){ alert("Your Incorrect Bank is empty for those filters."); return; }
-  startQuiz(pool);
+  return startQuiz(null,"Incorrect");
 }
 
 function progressFile(){
@@ -1272,7 +1343,11 @@ $("next").addEventListener("click",()=>{
   }
 });
 $("removeBadQuestion").addEventListener("click",removeCurrentBadQuestion);
-$("quit").addEventListener("click",finish);
+$("pause").addEventListener("click",pauseQuiz);
+$("quit").addEventListener("click",async ()=>{
+  if(answered<active.length && !await askConfirmation("End this quiz and clear its saved session? To return later, cancel and choose Pause and save.")) return;
+  finish();
+});
 $("again").addEventListener("click",()=>{ $("mode").value="Adaptive"; startQuiz(); });
 $("retry").addEventListener("click",()=>{ if(missedThisQuiz.length) startQuiz(missedThisQuiz.map(x=>ALL.find(q=>q.id===x.id))); });
 $("resultsBank").addEventListener("click",()=>{ $("results").classList.add("hide"); $("setup").classList.remove("hide"); startBank(); });
@@ -1377,7 +1452,7 @@ function renderWholeBank(){
   const term=$("bankSearch").value.toLowerCase(),day=$("bankDay").value;
   const rows=ALL.filter(q=>(day==="BankAll"||isInSection(q,day))&&[q.q,...q.o].join(" ").toLowerCase().includes(term));
   $("wholeBankCount").textContent=`${rows.length} of ${ALL.length} questions`;
-  $("wholeBankList").innerHTML=rows.map(q=>`<article class="bank-item"><strong>${escapeHtml(q.q)}</strong><p class="small">${q.day} · ${q.quiz} · ${q.order} order · ${escapeHtml(sourceLabel(q))}${questionEdits[q.id]?" · Edited":""}${statFor(q.id).excluded?" · Removed from quizzes":""}</p>${instructorNote(q)}${bankQuestionMedia(q)}<ol type="A">${q.o.map((o,i)=>`<li>${escapeHtml(o)}${i===q.a?" <strong>— Correct answer</strong>":""}</li>`).join("")}</ol><button type="button" class="secondary" data-edit="${escapeHtml(q.id)}">Edit question / answers</button> ${sourceButton(q)}</article>`).join("");
+  $("wholeBankList").innerHTML=rows.map(q=>`<article class="bank-item"><strong>${escapeHtml(q.q)}</strong><p class="small">${q.day} · ${questionSourceLabel(q)} · ${q.order} order · ${escapeHtml(sourceLabel(q))}${questionEdits[q.id]?" · Edited":""}${statFor(q.id).excluded?" · Removed from quizzes":""}</p>${instructorNote(q)}${bankQuestionMedia(q)}<ol type="A">${q.o.map((o,i)=>`<li>${escapeHtml(o)}${i===q.a?" <strong>— Correct answer</strong>":""}</li>`).join("")}</ol><button type="button" class="secondary" data-edit="${escapeHtml(q.id)}">Edit question / answers</button> ${sourceButton(q)}</article>`).join("");
 }
 function openEditor(id){
   const q=ALL.find(q=>q.id===id);if(!q)return;editingId=id;
@@ -1397,7 +1472,7 @@ $("editForm").onsubmit=e=>{
   if(quizInProgress)render();saveProgress();renderWholeBank();
 };
 
-$("day").addEventListener("change",()=>{ $("source").value="Random";updateCoverageStatus();saveProgress(); });
+
 function validateCustomQuestions(items){
   if(!Array.isArray(items))throw new Error('Invalid custom questions.');
   const ids=new Set();
